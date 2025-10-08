@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './../assets/styles/SignupPage.css';
-import AuthService from '../auth'; // Import AuthService
+import AuthService from '../auth'; 
 
 
 function SignupPage() {
@@ -40,12 +40,6 @@ function SignupPage() {
             const userData = { username, email, password };
             const result = await AuthService.signup(userData);
             console.log("Signup result:", result);
-    
-            // Set user authentication status in localStorage
-            localStorage.setItem('isAuthenticated', 'true');
-            localStorage.setItem('user', JSON.stringify(userData)); // Store user details
-    
-            // Navigate to the Portfolio Page
             navigate('/login');
         } catch (err) {
             setError(err.message);

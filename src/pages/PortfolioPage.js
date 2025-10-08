@@ -5,7 +5,7 @@ import IntroductionSection from '../components/IntroductionSection';
 import SkillsSection from '../components/SkillsSection';
 import ProjectsSection from '../components/ProjectsSection';
 import ContactSection from '../components/ContactSection';
-import './../assets/styles/PortfolioPage.css'; // Create CSS for this page
+import './../assets/styles/PortfolioPage.css'; 
 
 function PortfolioPage() {  
   return (

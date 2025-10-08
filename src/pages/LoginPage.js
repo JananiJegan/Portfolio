@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './../assets/styles/LoginPage.css';
-import AuthService from '../auth'; // Import AuthService
+import AuthService from '../auth'; 
 
 function LoginPage() {
     const [email, setEmail] = useState('');
@@ -33,7 +33,7 @@ function LoginPage() {
             console.log("Login successful", result);
             localStorage.setItem('isAuthenticated', 'true');
             localStorage.setItem('loggedInUser', JSON.stringify(result.user));
-            navigate('/');
+            navigate('/portfolio');
         } catch (err) {
             setError(err.message);
             console.error("Login Error:", err);

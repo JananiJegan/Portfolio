@@ -4,7 +4,6 @@ import SignupPage from '../pages/SignupPage';
 import LoginPage from '../pages/LoginPage';
 import PortfolioPage from '../pages/PortfolioPage';
 
-// Function to check authentication
 const isAuthenticated = () => {
   return localStorage.getItem('isAuthenticated') === 'true';
 };
@@ -16,7 +15,6 @@ function AppRouter() {
     setDarkMode(!darkMode);
   };
 
-  // Update body class when darkMode changes
   useEffect(() => {
     if (darkMode) {
       document.body.classList.add('dark-mode');

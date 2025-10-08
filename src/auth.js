@@ -1,52 +1,39 @@
+// src/auth.js
+
 const AuthService = {
-    signup: async (userData) => {
-        console.log('AuthService signup:', userData);
-        // Simulate an API call (replace with your actual API call)
-        await new Promise(resolve => setTimeout(resolve, 500));
+  signup: async (userData) => {
+    // Get existing users or empty array
+    let users = JSON.parse(localStorage.getItem('users')) || [];
 
-        // In a real app, you'd hash the password here before storing it
-        // const hashedPassword = await bcrypt.hash(userData.password, 10);
-        // const userToStore = { ...userData, password: hashedPassword };
-
-        localStorage.setItem('user', JSON.stringify(userData)); // Store original userData
-        return { success: true, user: userData };
-    },
-    login: async (email, password) => {
-        console.log('AuthService login - Email:', email, 'Password:', password);
-        const user = localStorage.getItem('user');
-        console.log('AuthService login - Retrieved user:', user);
-
-        if (!user) {
-            throw new Error('User not found. Please sign up');
-        }
-
-        try {
-            const parsedUser = JSON.parse(user);
-            console.log('AuthService login - Parsed user:', parsedUser);
-
-            // In a real app, you'd compare the hashed password here
-            // const passwordMatch = await bcrypt.compare(password, parsedUser.password);
-            if (parsedUser.email !== email || parsedUser.password !== password) {
-                throw new Error('Invalid credentials');
-            }
-            return { success: true, user: parsedUser };
-        } catch (error) {
-            console.error("Error parsing user:", error);
-            throw new Error('Error processing user data.');
-        }
-    },
-    logout: () => {
-        localStorage.removeItem('user');
-        localStorage.removeItem('isAuthenticated'); // Clear auth state
-        localStorage.removeItem('loggedInUser');    // Clear logged in user
-    },
-    isAuthenticated: () => {
-        return !!localStorage.getItem('isAuthenticated'); // Check for the auth flag
-    },
-    getUser: () => {
-        const user = localStorage.getItem('loggedInUser');
-        return user ? JSON.parse(user) : null;
+    // Check if email already exists
+    const existingUser = users.find(user => user.email === userData.email);
+    if (existingUser) {
+      throw new Error('User already exists with this email');
     }
+
+    // Add new user
+    users.push(userData);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    return { success: true, user: userData };
+  },
+
+  login: async (email, password) => {
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+
+    // Find user by email and password
+    const user = users.find(user => user.email === email && user.password === password);
+    if (!user) {
+      throw new Error('Invalid email or password');
+    }
+
+    return { success: true, user };
+  },
+
+  logout: () => {
+    localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('loggedInUser');
+  }
 };
 
 export default AuthService;
