@@ -33,6 +33,7 @@ function LoginPage() {
             console.log("Login successful", result);
             localStorage.setItem('isAuthenticated', 'true');
             localStorage.setItem('loggedInUser', JSON.stringify(result.user));
+            window.dispatchEvent(new Event('storage'));
             navigate('/portfolio');
         } catch (err) {
             setError(err.message);

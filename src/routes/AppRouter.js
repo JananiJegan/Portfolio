@@ -4,12 +4,9 @@ import SignupPage from '../pages/SignupPage';
 import LoginPage from '../pages/LoginPage';
 import PortfolioPage from '../pages/PortfolioPage';
 
-const isAuthenticated = () => {
-  return localStorage.getItem('isAuthenticated') === 'true';
-};
-
 function AppRouter() {
   const [darkMode, setDarkMode] = useState(false);
+  const [isAuth, setIsAuth] = useState(localStorage.getItem('isAuthenticated') === 'true');
 
   const toggleTheme = () => {
     setDarkMode(!darkMode);
@@ -23,6 +20,15 @@ function AppRouter() {
     }
   }, [darkMode]);
 
+  // 🔁 Listen for auth changes (like login/logout in other components)
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setIsAuth(localStorage.getItem('isAuthenticated') === 'true');
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
   return (
     <BrowserRouter>
       <div>
@@ -33,13 +39,13 @@ function AppRouter() {
         <Routes>
           <Route
             path="/"
-            element={isAuthenticated() ? <Navigate to="/portfolio" replace /> : <Navigate to="/signup" replace />}
+            element={isAuth ? <Navigate to="/portfolio" replace /> : <Navigate to="/signup" replace />}
           />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/portfolio"
-            element={isAuthenticated() ? <PortfolioPage /> : <Navigate to="/login" replace />}
+            element={isAuth ? <PortfolioPage /> : <Navigate to="/login" replace />}
           />
         </Routes>
       </div>
