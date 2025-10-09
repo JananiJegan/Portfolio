@@ -37,7 +37,6 @@ function LoginPage() {
         } catch (err) {
             setError(err.message);
             console.error("Login Error:", err);
-        } finally {
             setLoading(false);
         }
     };
