@@ -1,16 +1,25 @@
-/* Project Card Styling */
 .project-card {
   background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 25px 20px;
   text-align: center;
   transition: transform 0.3s ease-in-out, background-color 0.3s ease, color 0.3s ease;
+  max-width: 350px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* Light Mode Project Card */
+/* Hover Effect */
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Light Mode */
 .light-mode .project-card {
-  background-color: #fff;
+  background-color: #ffffff;
   color: #333;
 }
 
@@ -19,7 +28,7 @@
   color: #777;
 }
 
-/* Dark Mode Project Card */
+/* Dark Mode */
 .dark-mode .project-card {
   background-color: #2d2d2d;
   color: #ddd;
@@ -30,35 +39,104 @@
   color: #bbb;
 }
 
-.project-card:hover {
-  transform: translateY(-10px);
-}
-
-.project-card img {
-  width: 100%;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
+/* Typography */
 .project-card h3 {
-  font-size: 1.5em;
-  margin-bottom: 10px;
-  color: inherit; /* Inherit color from parent element */
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: inherit;
 }
 
 .project-card p {
-  font-size: 1.1em;
+  font-size: 1rem;
+  line-height: 1.6;
   margin-bottom: 15px;
-  color: inherit; /* Inherit color from parent element */
+  color: inherit;
 }
 
 .project-card .tech-stack {
-  font-size: 0.9em;
-  margin-bottom: 15px;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #666;
 }
 
+/* Links */
 .project-card .project-links {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 15px;
+}
+
+.project-card .project-links a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.light-mode .project-card .project-links a:hover {
+  color: #0056b3;
+  transform: scale(1.05);
+}
+
+.dark-mode .project-card .project-links a:hover {
+  color: #3399ff;
+  transform: scale(1.05);
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+  .project-card {
+    max-width: 300px;
+    padding: 20px 15px;
+  }
+
+  .project-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .project-card p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .project-card {
+    max-width: 100%;
+    margin: 15px 0;
+    padding: 18px 12px;
+  }
+
+  .project-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .project-card p {
+    font-size: 0.9rem;
+  }
+
+  .project-card .tech-stack {
+    font-size: 0.85rem;
+  }
+
+  .project-card .project-links a {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .project-card {
+    padding: 15px 10px;
+    border-radius: 8px;
+  }
+
+  .project-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .project-card p {
+    font-size: 0.85rem;
+  }
 }

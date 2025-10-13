@@ -1,113 +1,95 @@
-/* Navbar styling */
+/* Navbar base */
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    position: relative;
-    transition: background-color 0.3s ease;
-  }
-  
-  /* Light Mode Navbar */
-  .light-mode .navbar {
-    background-color: #333;
-    color: white;
-  }
-  
-  .light-mode .navbar ul li a {
-    color: white;
-  }
-  
-  .light-mode .navbar ul li a:hover {
-    color: #f1c40f;
-  }
-  
-  /* Dark Mode Navbar */
-  .dark-mode .navbar {
-    background-color: #222;
-    color: #eee;
-  }
-  
-  .dark-mode .navbar ul li a {
-    color: #eee;
-  }
-  
-  .dark-mode .navbar ul li a:hover {
-    color: #f39c12;
-  }
-  
-  /* Logo Styling */
-  .navbar .logo a {
-    text-decoration: none;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: inherit; /* Inherit the color from the mode */
-  }
-  
-  /* Navbar Menu */
-  .navbar ul {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .navbar ul li {
-    margin-left: 2rem;
-  }
-  
-  .navbar ul li a {
-    text-decoration: none;
-    font-size: 1rem;
-    transition: color 0.3s ease;
-  }
-  
-  /* Hamburger Menu */
-  .hamburger {
-    display: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+/* Light Mode */
+.light-mode .navbar {
+  background-color: #f8f9fa;
+  color: #333;
+}
+.light-mode .navbar .nav-links a {
+  color: #333;
+}
+.light-mode .navbar .nav-links a:hover {
+  color: #007bff;
+}
+
+/* Dark Mode */
+.dark-mode .navbar {
+  background-color: #1e1e1e;
+  color: #eee;
+}
+.dark-mode .navbar .nav-links a {
+  color: #eee;
+}
+.dark-mode .navbar .nav-links a:hover {
+  color: #66b2ff;
+}
+
+/* Logo Styling */
+.navbar .logo a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: inherit;
+}
+
+/* Desktop Menu */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+}
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: currentColor;
+  transition: all 0.3s;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-links {
     flex-direction: column;
-    cursor: pointer;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    display: none; /* Hidden by default */
+    padding: 1rem 0;
+    gap: 1rem;
+    background-color: inherit; /* Matches light/dark mode */
+    text-align: center;
   }
-  
-  .hamburger .bar {
-    width: 25px;
-    height: 3px;
-    margin: 4px;
-    background-color: inherit; /* Inherit the color from the mode */
+
+  .nav-links.active {
+    display: flex;
   }
-  
-  /* Mobile Responsiveness */
-  @media (max-width: 768px) {
-    .navbar ul {
-      display: flex;
-      flex-direction: column;
-      position: absolute;
-      top: 60px;
-      right: 0;
-      background-color: #333;
-      width: 100%;
-      padding: 1rem;
-      display: none;
-    }
-  
-    .navbar ul.active {
-      display: flex;
-    }
-  
-    .navbar .hamburger {
-      display: flex;
-    }
-  
-    .navbar .logo a {
-      font-size: 1.2rem;
-    }
-  
-    .navbar ul li {
-      margin: 1rem 0;
-    }
-  
-    .navbar ul li a {
-      font-size: 1.2rem;
-    }
+
+  .hamburger {
+    display: flex;
   }
-  
+
+  .nav-links li a {
+    font-size: 1.2rem;
+  }
+}

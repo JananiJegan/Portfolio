@@ -1,6 +1,6 @@
 /* Contact Section Styling */
 .contact-section {
-  padding: 3rem 1.5rem;
+  padding: 4rem 2rem;
   text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -13,7 +13,7 @@
 }
 
 .light-mode .contact-section h2 {
-  color: #333;
+  color: #222;
 }
 
 .light-mode .contact-section p {
@@ -28,11 +28,11 @@
 }
 
 .dark-mode .contact-section h2 {
-  color: #ffffff;
+  color: #fff;
 }
 
 .dark-mode .contact-section p {
-  color: #cccccc;
+  color: #ccc;
 }
 
 /* Contact Form Styling */
@@ -41,37 +41,19 @@
   flex-direction: column;
   gap: 1.5rem;
   max-width: 600px;
-  margin: 0 auto;
+  margin: 2rem auto 0;
+  padding: 1rem;
+  border-radius: 10px;
 }
 
-.form-group label {
-  font-weight: bold;
-  font-size: 1.1em;
-  margin-bottom: 0.5rem;
-}
-
-/* Light Mode Input Fields */
-.light-mode input,
-.light-mode textarea {
-  background-color: #fff;
-  color: #333;
-  border: 1px solid #ddd;
-}
-
-/* Dark Mode Input Fields */
-.dark-mode input,
-.dark-mode textarea {
-  background-color: #2e2e2e;
-  color: #eee;
-  border: 1px solid #555;
-}
-
+/* Input Fields */
 input,
 textarea {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.9rem;
   font-size: 1rem;
   border-radius: 5px;
+  border: 1px solid #ccc;
   transition: all 0.3s ease-in-out;
 }
 
@@ -82,11 +64,7 @@ textarea:focus {
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
 }
 
-textarea {
-  resize: vertical;
-}
-
-/* Submit Button Styling */
+/* Button Styling */
 button {
   padding: 1rem;
   background-color: #007bff;
@@ -102,30 +80,60 @@ button:hover {
   background-color: #0056b3;
 }
 
-/* Responsive Design */
+/* Tablets (<= 768px) */
 @media (max-width: 768px) {
   .contact-section {
-    padding: 2rem;
-  }
-
-  .contact-form {
-    width: 100%;
+    padding: 3rem 1.5rem;
   }
 
   .contact-section h2 {
-    font-size: 2em;
+    font-size: 1.8rem;
   }
 
   .contact-section p {
-    font-size: 1em;
+    font-size: 1rem;
   }
 
   input,
   textarea {
-    font-size: 0.9em;
+    font-size: 0.95rem;
+    padding: 0.8rem;
   }
 
   button {
-    font-size: 1em;
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+}
+
+/* Mobile Phones (<= 480px) */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 2.5rem 1rem;
+  }
+
+  .contact-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact-section p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .contact-form {
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  input,
+  textarea {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 0.8rem;
   }
 }

@@ -1,42 +1,42 @@
-/* Skills Section Styling */
 .skills-section {
   padding: 50px 20px;
   text-align: center;
-  background-color: #f0f0f0; /* Light mode default */
+  background-color: #f0f0f0;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Light Mode Skills Section */
+/* Light/Dark Mode */
 .light-mode .skills-section {
   background-color: #f0f0f0;
-  color: #333; /* Dark text for light mode */
+  color: #333;
 }
 
-/* Dark Mode Skills Section */
 .dark-mode .skills-section {
-  background-color: #333; /* Dark background for dark mode */
-  color: #ddd; /* Light text for dark mode */
+  background-color: #333;
+  color: #ddd;
 }
 
-/* Skills Section Title */
+/* Section Title */
 .skills-section h2 {
   font-size: 2em;
   margin-bottom: 30px;
+  color: inherit;
 }
 
-/* Skills List */
+/* Skills List Grid */
 .skills-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 800px;
+  gap: 20px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 /* Skill Item */
 .skill-item {
-  width: 100%;
-  margin-bottom: 20px;
+  flex: 1 1 250px;
+  max-width: 300px;
 }
 
 /* Skill Name */
@@ -44,37 +44,76 @@
   font-weight: bold;
   margin-bottom: 5px;
   text-align: left;
-  color: inherit; /* Inherit color from section */
+  color: inherit;
+  font-size: 1rem;
 }
 
-/* Skill Bar (background) */
+/* Skill Bar Background */
 .skill-bar {
-  background-color: #ddd; /* Light background for skill bar */
-  height: 10px;
-  border-radius: 5px;
+  background-color: #ddd;
+  height: 12px;
+  border-radius: 6px;
   position: relative;
+  overflow: hidden;
 }
 
 /* Dark Mode Skill Bar */
 .dark-mode .skill-bar {
-  background-color: #555; /* Darker background for skill bar */
+  background-color: #555;
 }
 
-/* Skill Level (progress bar) */
+/* Skill Level (Progress Bar) */
 .skill-level {
   background-color: #007bff;
-  height: 10px;
-  border-radius: 5px;
+  height: 100%;
+  border-radius: 6px;
   width: 0;
-  transition: width 0.5s ease-in-out;
+  transition: width 0.8s ease-in-out;
   text-align: right;
   color: white;
   padding-right: 5px;
+  font-size: 0.75em;
   box-sizing: border-box;
-  font-size: 0.7em;
 }
 
 /* Dark Mode Skill Level */
 .dark-mode .skill-level {
-  background-color: #0056b3; /* Darker blue for progress in dark mode */
+  background-color: #0056b3;
+}
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .skills-section h2 {
+    font-size: 1.8em;
+  }
+
+  .skill-item {
+    flex: 1 1 45%; /* Two items per row */
+  }
+}
+
+/* Mobile (<=768px) */
+@media (max-width: 768px) {
+  .skills-section h2 {
+    font-size: 1.6em;
+  }
+
+  .skill-item {
+    flex: 1 1 100%; /* Stack vertically */
+  }
+}
+
+/* Small Mobile (<=480px) */
+@media (max-width: 480px) {
+  .skills-section {
+    padding: 30px 15px;
+  }
+
+  .skill-name {
+    font-size: 0.95rem;
+  }
+
+  .skill-level {
+    font-size: 0.65em;
+  }
 }

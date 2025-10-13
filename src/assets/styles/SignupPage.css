@@ -1,45 +1,44 @@
-/* Signup Page Styling */
 .signup-page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
+  padding: 20px 5%;
   min-height: 100vh;
-  background-color: #f0f0f0; /* Light mode default */
+  background-color: #f0f0f0;
   transition: background-color 0.3s ease;
 }
 
-/* Light Mode Signup Page */
+/* Light/Dark Mode */
 .light-mode .signup-page {
   background-color: #f0f0f0;
 }
 
-/* Dark Mode Signup Page */
 .dark-mode .signup-page {
-  background-color: #2d2d2d; /* Dark background */
+  background-color: #2d2d2d;
 }
 
 /* Signup Form Styling */
 .signup-form {
-  width: 300px;
-  padding: 20px;
+  width: 100%;
+  max-width: 400px; /* Responsive max-width */
+  padding: 25px;
   background-color: #fff;
   border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  transition: all 0.3s ease;
 }
 
-/* Light Mode Form */
+/* Light/Dark Mode Form */
 .light-mode .signup-form {
   background-color: #fff;
   color: #333;
 }
 
-/* Dark Mode Form */
 .dark-mode .signup-form {
-  background-color: #444; /* Dark form background */
-  color: #ddd; /* Light text for dark mode */
+  background-color: #444;
+  color: #ddd;
 }
 
 /* Form Group */
@@ -47,57 +46,95 @@
   margin-bottom: 15px;
 }
 
-/* Form Group Labels */
+/* Labels */
 .form-group label {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  color: inherit; /* Inherit color from the form */
+  color: inherit;
 }
 
-/* Form Input */
+/* Inputs */
 .form-group input {
   width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
-  color: #333; /* Default input text color */
+  color: #333;
+  font-size: 1rem;
 }
 
-/* Dark Mode Form Input */
 .dark-mode .form-group input {
-  background-color: #555; /* Dark background for input */
-  color: #ddd; /* Light text for input */
-  border: 1px solid #777; /* Darker border */
+  background-color: #555;
+  color: #ddd;
+  border: 1px solid #777;
 }
 
 /* Error Message */
 .error-message {
   color: red;
   margin-bottom: 10px;
+  font-size: 0.9rem;
 }
 
-/* Button Styling */
+/* Button */
 .signup-form button {
-  padding: 10px;
+  padding: 12px;
   background-color: #007bff;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-/* Button Hover Effect */
 .signup-form button:hover {
   background-color: #0056b3;
+  transform: scale(1.03);
 }
 
 /* Dark Mode Button */
 .dark-mode .signup-form button {
-  background-color: #0056b3; /* Dark mode button color */
+  background-color: #0056b3;
 }
 
-/* Dark Mode Button Hover Effect */
 .dark-mode .signup-form button:hover {
   background-color: #003366;
+}
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .signup-form {
+    padding: 20px;
+  }
+
+  .signup-form button {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile (<=768px) */
+@media (max-width: 768px) {
+  .signup-form {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  .signup-form button {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+/* Small Mobile (<=480px) */
+@media (max-width: 480px) {
+  .signup-form {
+    padding: 15px;
+  }
+
+  .signup-form button {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
 }
